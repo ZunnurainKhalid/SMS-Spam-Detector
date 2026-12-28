@@ -1,5 +1,6 @@
 import streamlit as st
-from train import train
+from joblib import load
+from pathlib import Path
 
 st.title('SMS Spam Detector')
 st.write('Enter a message to check whether it is likely to be spam.')
@@ -7,7 +8,7 @@ st.write('Enter a message to check whether it is likely to be spam.')
 
 @st.cache_resource
 def load_model():
-    return train()
+    return load(Path(__file__).with_name('model.joblib'))
 
 
 model = load_model()
