@@ -1,3 +1,4 @@
+from joblib import dump
 from pathlib import Path
 from urllib.request import urlretrieve
 from zipfile import ZipFile
@@ -44,8 +45,8 @@ def train():
     print('Confusion matrix (ham, spam):')
     print(confusion_matrix(y_test, predictions, labels=['ham', 'spam']))
 
+    dump(search.best_estimator_, 'model.joblib')
     return search.best_estimator_
-
 
 if __name__ == '__main__':
     train()
